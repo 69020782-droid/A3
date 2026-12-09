@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ระบบบริหารจัดการอาหารสุนัข — 1.618 · Poka-Yoke</title>
+    <title>ระบบบริหารจัดการอาหารสุนัข — 1.618</title>
     <meta
       name="description"
-      content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมระบบป้องกันข้อผิดพลาด (Poka-Yoke) และแบบจำลองปริมาณอาหารคงเหลือ"
+      content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมแบบจำลองปริมาณอาหารคงเหลือ"
     />
     <meta property="og:title" content="ระบบบริหารจัดการอาหารสุนัข" />
     <meta
       property="og:description"
-      content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมระบบป้องกันข้อผิดพลาด (Poka-Yoke) และแบบจำลองปริมาณอาหารคงเหลือ"
+      content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมแบบจำลองปริมาณอาหารคงเหลือ"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -650,7 +650,6 @@
               style="display: none"
             >
               <p style="font-weight: 600; margin-bottom: 10px">
-                Poka-Yoke แบบที่ 3 (ยืนยัน 2 ขั้นตอน):
                 ยืนยันการลบข้อมูลสุนัขและกลับไปหน้าแรกหรือไม่?
               </p>
               <div class="btn-pair-phi">
@@ -735,106 +734,95 @@
           </div>
         </div>
 
-        <div class="phi-grid">
-          <div class="col-stack">
-            <div class="wf-card">
-              <div class="wf-row">
-                <label for="ed-breed">สายพันธุ์</label>
-                <select
-                  id="ed-breed"
-                  class="wf-select"
-                  onchange="dirtyEdit(true)"
-                >
-                  <option value="ตุ๊กตา">ตุ๊กตา</option>
-                  <option value="เล็ก">เล็ก</option>
-                  <option value="กลาง">กลาง</option>
-                  <option value="ใหญ่">ใหญ่</option>
-                </select>
-              </div>
-
-              <div class="wf-row">
-                <label for="ed-weight">น้ำหนัก (กิโลกรัม)</label>
-                <select
-                  id="ed-weight"
-                  class="wf-select mono-num"
-                  onchange="dirtyEdit(true)"
-                >
-                  <option value="2">2</option>
-                  <option value="4" selected>4</option>
-                  <option value="6">6</option>
-                  <option value="10">10</option>
-                  <option value="15">15</option>
-                  <option value="25">25</option>
-                </select>
-              </div>
-
-              <div class="wf-row">
-                <label for="ed-food">อาหาร (กรัม)</label>
-                <input
-                  id="ed-food"
-                  type="number"
-                  class="wf-input mono-num"
-                  style="width: 140px; text-align: right"
-                  value="345"
-                  min="50"
-                  max="2500"
-                  oninput="dirtyEdit(false)"
-                />
-              </div>
+        <div class="col-stack">
+          <div class="wf-card">
+            <div class="wf-row">
+              <label for="ed-breed">สายพันธุ์</label>
+              <select
+                id="ed-breed"
+                class="wf-select"
+                onchange="dirtyEdit(true)"
+              >
+                <option value="ตุ๊กตา">ตุ๊กตา</option>
+                <option value="เล็ก">เล็ก</option>
+                <option value="กลาง">กลาง</option>
+                <option value="ใหญ่">ใหญ่</option>
+              </select>
             </div>
 
-            <div
-              id="ed-err"
-              class="poka-box"
-              role="alert"
-              style="display: none; border-width: 2px; font-weight: 600"
-            ></div>
-
-            <div
-              id="ed-unsaved"
-              class="poka-box"
-              role="alertdialog"
-              style="display: none"
-            >
-              <p style="font-weight: 600; margin-bottom: 10px">
-                Poka-Yoke: มีข้อมูลที่ยังไม่บันทึก
-                ต้องการออกจากหน้านี้หรือไม่?
-              </p>
-              <div class="btn-pair-phi">
-                <button
-                  type="button"
-                  class="wf-btn"
-                  onclick="document.getElementById('ed-unsaved').style.display='none'"
-                >
-                  แก้ไขต่อ
-                </button>
-                <button
-                  type="button"
-                  class="wf-btn outline"
-                  onclick="discardEdit()"
-                >
-                  ละทิ้งการแก้ไข
-                </button>
-              </div>
+            <div class="wf-row">
+              <label for="ed-weight">น้ำหนัก (กิโลกรัม)</label>
+              <select
+                id="ed-weight"
+                class="wf-select mono-num"
+                onchange="dirtyEdit(true)"
+              >
+                <option value="2">2</option>
+                <option value="4" selected>4</option>
+                <option value="6">6</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="25">25</option>
+              </select>
             </div>
 
-            <button
-              id="ed-save"
-              type="button"
-              class="wf-btn"
-              onclick="saveEdit()"
-            >
-              บันทึก
-            </button>
-          </div>
-
-          <div class="col-stack">
-            <div class="poka-box">
-              <strong>Poka-Yoke แบบที่ 4 (ป้องกันการออกโดยยังไม่บันทึก):</strong>
-              หากมีการแก้ไขข้อมูลแล้วกดปุ่มย้อนกลับโดยยังไม่บันทึก
-              ระบบจะแจ้งเตือนให้ยืนยันก่อนออกจากหน้านี้
+            <div class="wf-row">
+              <label for="ed-food">อาหาร (กรัม)</label>
+              <input
+                id="ed-food"
+                type="number"
+                class="wf-input mono-num"
+                style="width: 140px; text-align: right"
+                value="345"
+                min="50"
+                max="2500"
+                oninput="dirtyEdit(false)"
+              />
             </div>
           </div>
+
+          <div
+            id="ed-err"
+            class="poka-box"
+            role="alert"
+            style="display: none; border-width: 2px; font-weight: 600"
+          ></div>
+
+          <div
+            id="ed-unsaved"
+            class="poka-box"
+            role="alertdialog"
+            style="display: none"
+          >
+            <p style="font-weight: 600; margin-bottom: 10px">
+              มีข้อมูลที่ยังไม่บันทึก ต้องการออกจากหน้านี้หรือไม่?
+            </p>
+            <div class="btn-pair-phi">
+              <button
+                type="button"
+                class="wf-btn"
+                onclick="document.getElementById('ed-unsaved').style.display='none'"
+              >
+                แก้ไขต่อ
+              </button>
+              <button
+                type="button"
+                class="wf-btn outline"
+                onclick="discardEdit()"
+              >
+                ละทิ้งการแก้ไข
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="ed-save"
+            type="button"
+            class="wf-btn"
+            onclick="saveEdit()"
+          >
+            บันทึก
+          </button>
         </div>
       </section>
 
@@ -922,8 +910,7 @@
             </div>
 
             <div id="d-warn" class="poka-box" style="display: none">
-              Poka-Yoke: ปริมาณนี้เกินอาหารแนะนำต่อวัน
-              กรุณาตรวจสอบก่อนสั่งจ่าย
+              ปริมาณนี้เกินอาหารแนะนำต่อวัน กรุณาตรวจสอบก่อนสั่งจ่าย
             </div>
 
             <div
@@ -1318,7 +1305,7 @@
         const btn = document.getElementById('sel-save');
         let msg = '';
         if (Number.isNaN(f) || f < 50 || f > 2500) {
-          msg = 'Poka-Yoke: ปริมาณอาหารต้องอยู่ระหว่าง 50–2,500 กรัม';
+          msg = 'ปริมาณอาหารต้องอยู่ระหว่าง 50–2,500 กรัม';
         } else if (
           Number.isNaN(h) ||
           !Number.isInteger(h) ||
@@ -1329,7 +1316,7 @@
           m < 0 ||
           m > 59
         ) {
-          msg = 'Poka-Yoke: เวลาต้องเป็น 00–23 น. และ 00–59 นาที';
+          msg = 'เวลาต้องเป็น 00–23 น. และ 00–59 นาที';
         }
         err.textContent = msg;
         err.style.display = msg ? 'block' : 'none';
@@ -1429,7 +1416,7 @@
         const invalid = Number.isNaN(f) || f < 50 || f > 2500;
         const err = document.getElementById('ed-err');
         err.textContent = invalid
-          ? 'Poka-Yoke: ปริมาณอาหารต้องอยู่ระหว่าง 50–2,500 กรัม'
+          ? 'ปริมาณอาหารต้องอยู่ระหว่าง 50–2,500 กรัม'
           : '';
         err.style.display = invalid ? 'block' : 'none';
         document.getElementById('ed-save').disabled = invalid;
@@ -1483,7 +1470,7 @@
 
         const warnEl = document.getElementById('d-warn');
         warnEl.textContent =
-          'Poka-Yoke: ปริมาณนี้เกินอาหารแนะนำต่อวัน (' +
+          'ปริมาณนี้เกินอาหารแนะนำต่อวัน (' +
           app.food +
           ' กรัม) กรุณาตรวจสอบก่อนสั่งจ่าย';
         warnEl.style.display = v > app.food ? 'block' : 'none';
@@ -1491,7 +1478,7 @@
         const exceedsRemain = v > app.remain || v <= 0;
         const lockEl = document.getElementById('d-lock-warn');
         lockEl.textContent = exceedsRemain
-          ? 'Poka-Yoke: ปริมาณที่เลือก (' +
+          ? 'ปริมาณที่เลือก (' +
             v +
             ' กรัม) เกินอาหารคงเหลือในถัง (' +
             app.remain +
