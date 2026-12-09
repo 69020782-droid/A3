@@ -3,26 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ระบบบริหารจัดการอาหารสุนัข — Wireframe HTML (1.618 · Poka-Yoke)</title>
-    <meta name="description" content="เว็บแอปพลิเคชัน HTML สำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมแบบจำลองปริมาณอาหารคงเหลือ" />
-    <meta property="og:title" content="ระบบบริหารจัดการอาหารสุนัข — Wireframe HTML" />
-    <meta property="og:description" content="เว็บแอปพลิเคชัน HTML สำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมแบบจำลองปริมาณอาหารคงเหลือ" />
+    <title>ระบบบริหารจัดการอาหารสุนัข — 1.618 · Poka-Yoke</title>
+    <meta
+      name="description"
+      content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมระบบป้องกันข้อผิดพลาด (Poka-Yoke) และแบบจำลองปริมาณอาหารคงเหลือ"
+    />
+    <meta property="og:title" content="ระบบบริหารจัดการอาหารสุนัข" />
+    <meta
+      property="og:description"
+      content="เว็บแอปพลิเคชันสำหรับบริหารจัดการและจ่ายอาหารสุนัขอัตโนมัติ พร้อมระบบป้องกันข้อผิดพลาด (Poka-Yoke) และแบบจำลองปริมาณอาหารคงเหลือ"
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      /* โครงสร้างขาว-ดำ (ไม่ใช้สี) เต็มหน้าเว็บ ตามสัดส่วนทองคำ 1.618 */
+      /* โครงสร้างขาว-ดำล้วนตามค่าเริ่มต้นของเอกสาร (ไม่ระบุโค้ดสีใด ๆ ทุกหน้า) ตามสัดส่วนทองคำ 1.618 */
       :root {
         --phi: 1.618;
-        --bg-page: #ffffff;
-        
-        
-        --border-strong: #171717;
-        
-        --text-main: #171717;
-        
         --space-xs: 10px;
         --space-sm: 16px;
         --space-md: 26px;
@@ -35,100 +37,34 @@
         padding: 0;
       }
 
-      html, body {
+      html,
+      body {
         height: 100%;
       }
 
       body {
         font-family: 'Sarabun', sans-serif;
-        background: var(--bg-page);
-        color: var(--text-main);
         min-height: 100vh;
         display: flex;
         flex-direction: column;
       }
 
-      h1, h2, h3, button {
+      body.modal-open .page-main {
+        display: none;
+      }
+
+      h1,
+      h2,
+      h3,
+      button {
         font-family: 'Prompt', sans-serif;
       }
 
-      /* Full-Width 3-Zone Top Bar */
-      .topbar {
-        width: 100%;
-        border-bottom: 2px solid var(--border-strong);
-        background: #ffffff;
-        position: sticky;
-        top: 0;
-        z-index: 30;
+      .mono-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-variant-numeric: tabular-nums;
       }
 
-      .topbar-inner {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 0 var(--space-md);
-        min-height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-md);
-        flex-wrap: wrap;
-      }
-
-      .brand {
-        font-family: 'Prompt', sans-serif;
-        font-size: 18px;
-        font-weight: 600;
-        color: var(--text-main);
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        align-items: center;
-      }
-
-      .nav-tab {
-        font-size: 13px;
-        font-weight: 500;
-        padding: 8px 14px;
-        min-height: 40px;
-        background: #ffffff;
-        color: #171717;
-        border: 1px solid transparent;
-        cursor: pointer;
-        white-space: nowrap;
-      }
-
-      .nav-tab:hover {
-        border-color: #171717;
-      }
-
-      .nav-tab.active {
-        background: #171717;
-        color: #ffffff;
-        border-color: #171717;
-      }
-
-      .topbar-action {
-        font-size: 13px;
-        font-weight: 500;
-        padding: 8px 16px;
-        min-height: 40px;
-        background: #ffffff;
-        color: #171717;
-        border: 1.5px solid #171717;
-        cursor: pointer;
-        white-space: nowrap;
-      }
-
-      .topbar-action:hover {
-        
-      }
-
-      /* Full-Viewport Main Content */
       .page-main {
         flex: 1;
         width: 100%;
@@ -150,7 +86,6 @@
         display: flex;
       }
 
-      /* Screen Header Row */
       .screen-head {
         display: flex;
         align-items: center;
@@ -163,30 +98,48 @@
         display: flex;
         align-items: center;
         gap: var(--space-xs);
+        min-width: 0;
       }
 
       .screen-title {
-        font-size: 26px; /* 16 * 1.618 ≈ 26px */
+        font-size: 26px;
         font-weight: 600;
+        line-height: 1.25;
       }
 
       .back-btn {
         min-width: 44px;
         min-height: 44px;
-       
-        border: none;
+        background: none;
+        border: 1.5px solid;
         font-size: 18px;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        flex-shrink: 0;
       }
 
       .back-btn:hover {
-        
+        text-decoration: underline;
       }
 
-      /* 1.618 Golden Ratio Split Layout */
+      .topbar-action {
+        font-size: 13px;
+        font-weight: 500;
+        padding: 8px 16px;
+        min-height: 44px;
+        background: none;
+        border: 1.5px solid;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .topbar-action:hover {
+        text-decoration: underline;
+      }
+
       .phi-grid {
         display: grid;
         grid-template-columns: 1.618fr 1fr;
@@ -195,23 +148,18 @@
         flex: 1;
       }
 
-      .phi-grid-equal {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-md);
-        align-items: start;
+      .col-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
       }
 
       @media (max-width: 900px) {
-        .phi-grid,
-        .phi-grid-equal {
+        .phi-grid {
           grid-template-columns: 1fr;
         }
         .page-main {
           padding: var(--space-md) var(--space-sm);
-        }
-        .topbar-inner {
-          padding: 10px var(--space-sm);
         }
       }
 
@@ -221,7 +169,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: calc(100vh - 160px);
+        min-height: calc(100vh - 140px);
       }
 
       .welcome-center {
@@ -232,34 +180,27 @@
         justify-content: center;
         text-align: center;
         gap: var(--space-md);
-        background: var(--bg-surface);
         padding: var(--space-lg);
       }
 
       .welcome-center h1 {
-        font-size: clamp(26px, 3.2vw, 42px); /* 16 * 1.618^2 ≈ 42px */
+        font-size: clamp(26px, 3.2vw, 42px);
         font-weight: 600;
+        line-height: 1.25;
       }
 
-      /* Clean Monochrome Cards & Inputs (no dashed or heavy outer lines) */
-      .camera-surface {
-        
-        padding: var(--space-md);
-        text-align: center;
-        font-size: 14px;
-        
-      }
-
+      /* Wireframe Cards & Inputs (No Colors) */
       .wf-card {
-        background: var(--bg-surface);
+        border: 1.5px solid;
         width: 100%;
       }
 
       .wf-card-head {
-       
+        border-bottom: 1.5px solid;
         padding: 14px 18px;
         font-size: 16px;
         font-weight: 600;
+        font-family: 'Prompt', sans-serif;
       }
 
       .wf-row {
@@ -270,57 +211,114 @@
         min-height: 54px;
         font-size: 16px;
         gap: var(--space-sm);
+        border-bottom: 1px solid;
       }
 
-      .wf-row:nth-child(even) {
-        
+      .wf-row:last-child {
+        border-bottom: none;
       }
 
-      .wf-input, .wf-select {
-        border: 1.5px solid #ffffff;
-        background: #ffffff;
-        color: #171717;
+      .wf-input,
+      .wf-select {
+        border: 1.5px solid;
+        background: none;
         padding: 8px 12px;
         font-family: inherit;
         font-size: 15px;
-        min-height: 42px;
+        min-height: 44px;
         font-variant-numeric: tabular-nums;
       }
 
-      .wf-input:focus, .wf-select:focus {
-        outline: 2px solid #171717;
-        outline-offset: 1px;
+      .wf-input:focus-visible,
+      .wf-select:focus-visible,
+      .wf-btn:focus-visible,
+      .back-btn:focus-visible,
+      .topbar-action:focus-visible,
+      .modal-close:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+      }
+
+      input[type='range'] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: none;
+        height: 8px;
+        border: 1.5px solid;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        background: none;
+        border: 2px solid;
+        cursor: pointer;
+      }
+
+      input[type='range']::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+        background: none;
+        border: 2px solid;
+        border-radius: 0;
+        cursor: pointer;
+      }
+
+      input[type='radio'] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border: 1.5px solid;
+        border-radius: 50%;
+        background: none;
+        display: inline-grid;
+        place-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      input[type='radio']::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 2px solid;
+        transform: scale(0);
+        transition: transform 0.15s ease;
+      }
+
+      input[type='radio']:checked::before {
+        transform: scale(1);
       }
 
       .wf-btn {
         width: 100%;
         min-height: 48px;
         padding: 12px 24px;
-        border: 2px solid #171717;
-        background: #171717;
-        color: #ffffff;
+        border: 2px solid;
+        background: none;
         font-size: 15px;
-        font-weight: 500;
+        font-weight: 600;
         cursor: pointer;
+        white-space: nowrap;
       }
 
       .wf-btn:hover:not(:disabled) {
-        background: #ffffff;
+        text-decoration: underline;
       }
 
       .wf-btn.outline {
-        background: #ffffff;
-        color: #171717;
-      }
-
-      .wf-btn.outline:hover:not(:disabled) {
-        background: #ffffff;
+        border: 1px solid;
+        font-weight: 500;
       }
 
       .wf-btn:disabled {
-        background: #ffffff;
-        border-color: #ffffff;
-        color: #ffffff;
+        border: 1.5px dashed;
         cursor: not-allowed;
       }
 
@@ -331,15 +329,15 @@
       }
 
       .poka-box {
-        background: #ffffff;
+        border: 1.5px solid;
         padding: 16px 18px;
         font-size: 14px;
         line-height: 1.55;
       }
 
-      /* Hopper 1.618 Model (Monochrome diagonal stripes, scaled for full web) */
+      /* Hopper 1.618 Model */
       .hopper-panel {
-        background: var(--bg-surface);
+        border: 1.5px solid;
         padding: var(--space-md);
         display: flex;
         flex-direction: column;
@@ -350,49 +348,60 @@
       .hopper-tank {
         width: 340px;
         max-width: 100%;
-        height: 210px; /* 340 / 210 = 1.619 */
-        border: 2px solid #171717;
+        height: 210px;
+        border: 2px solid;
         padding: 12px;
         display: flex;
         flex-direction: column;
-        background: #ffffff;
-      }
-
-      .hopper-track {
-        flex: 1;
-        border: 1px solid #ffffff;
-        background: #ffffff;
-        display: flex;
-        align-items: flex-end;
-      }
-
-      .hopper-fill {
-        width: 100%;
-        background: repeating-linear-gradient(
-          -45deg,
-          #171717,
-          #171717 8px,
-          #ffffff 8px,
-          #ffffff 14px
-        );
-        transition: height 0.25s ease;
       }
 
       .chute-tube {
         width: 84px;
-        height: 136px; /* 136 / 84 = 1.619 */
-        border: 2px solid #171717;
+        height: 136px;
+        border: 2px solid;
         padding: 8px;
         display: flex;
         flex-direction: column;
-        background: #ffffff;
+      }
+
+      .hopper-track {
+        flex: 1;
+        border: 1px solid;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+      }
+
+      .hopper-fill {
+        width: 100%;
+        border-top: 1.5px solid;
+        transition: height 0.25s ease;
+      }
+
+      .camera-surface {
+        border: 1.5px solid;
+        padding: var(--space-md);
+        text-align: center;
+        font-size: 14px;
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .slider-scale {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
       }
 
       /* Modal & Toast */
       .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(23, 23, 23, 0.55);
         display: none;
         align-items: center;
         justify-content: center;
@@ -405,8 +414,7 @@
       }
 
       .modal-card {
-        background: #ffffff;
-        border: 2px solid #171717;
+        border: 2px solid;
         width: 100%;
         max-width: 560px;
         max-height: 82vh;
@@ -414,176 +422,343 @@
         padding: var(--space-md);
       }
 
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1.5px solid;
+      }
+
+      .modal-close {
+        width: 44px;
+        height: 44px;
+        border: 1.5px solid;
+        background: none;
+        cursor: pointer;
+        font-size: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       .toast {
-        position: fixed;
-        bottom: 24px;
-        right: 24px;
-        background: #171717;
-        color: #ffffff;
+        display: none;
+        align-self: flex-end;
         padding: 12px 20px;
         font-size: 14px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease;
-        z-index: 70;
-        border: 1.5px solid #171717;
+        border: 2px solid;
+        margin-bottom: var(--space-sm);
       }
 
       .toast.show {
-        opacity: 1;
+        display: block;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hopper-fill,
+        input[type='radio']::before {
+          transition: none;
+        }
       }
     </style>
   </head>
   <body>
-    <header class="topbar">
-      <div class="topbar-inner">
-        <span class="brand">ระบบบริหารจัดการอาหารสุนัข</span>
-        <nav class="nav-links" aria-label="เมนูหลัก">
-          <button class="nav-tab active" data-tab="welcome" onclick="go('welcome')">หน้าแรก</button>
-          <button class="nav-tab" data-tab="select" onclick="go('select')">เลือกข้อมูลสุนัข</button>
-          <button class="nav-tab" data-tab="home" onclick="go('home')">หน้าหลัก</button>
-          <button class="nav-tab" data-tab="dispense" onclick="go('dispense')">จ่ายอาหาร</button>
-          <button class="nav-tab" data-tab="check" onclick="go('check')">ตรวจสอบอาหาร</button>
-          <button class="nav-tab" data-tab="camera" onclick="go('camera')">กล้อง</button>
-        </nav>
-        <button class="topbar-action" onclick="openHistory()">ประวัติการจ่ายอาหาร</button>
-      </div>
-    </header>
-
-    <div id="toast" class="toast" role="status">แจ้งเตือน</div>
-
     <main class="page-main">
-      <!-- ภาพ 5 (ก): หน้าแรก -->
-      <section id="s-welcome" class="screen active">
+      <div id="toast" class="toast" role="status" aria-live="polite">แจ้งเตือน</div>
+      <!-- หน้า 1: หน้าแรก -->
+      <section id="s-welcome" class="screen active" aria-label="หน้าแรก">
         <div class="welcome-stage">
           <div class="welcome-center">
             <h1>ยินดีต้อนรับเข้าสู่แอปพลิเคชัน</h1>
-            <button class="wf-btn" style="width:220px;" onclick="go('select')">เริ่ม</button>
+            <button
+              type="button"
+              class="wf-btn"
+              style="width: 220px"
+              onclick="go('select')"
+            >
+              เริ่ม
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- ภาพ 5 (ข): เลือกข้อมูลสุนัข -->
-      <section id="s-select" class="screen">
+      <!-- หน้า 2: เลือกข้อมูลสุนัข -->
+      <section id="s-select" class="screen" aria-label="เลือกข้อมูลสุนัข">
         <div class="screen-head">
           <div class="screen-head-left">
-            <button class="back-btn" onclick="go('welcome')" aria-label="ย้อนกลับ">&#8592;</button>
+            <button
+              type="button"
+              class="back-btn"
+              onclick="go('welcome')"
+              aria-label="ย้อนกลับ"
+            >
+              &#8592;
+            </button>
             <h1 class="screen-title">เลือกข้อมูลสุนัข</h1>
           </div>
         </div>
 
-        <div class="phi-grid">
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <div class="wf-card">
-              <div class="wf-row">
-                <label for="sel-breed">สายพันธุ์</label>
-                <select id="sel-breed" class="wf-select" onchange="calcSelect()">
-                  <option value="ตุ๊กตา">ตุ๊กตา</option>
-                  <option value="เล็ก">เล็ก</option>
-                  <option value="กลาง">กลาง</option>
-                  <option value="ใหญ่">ใหญ่</option>
-                </select>
-              </div>
-              <div class="wf-row">
-                <label for="sel-weight">น้ำหนัก (กิโลกรัม)</label>
-                <select id="sel-weight" class="wf-select" onchange="calcSelect()">
-                  <option value="2">2</option>
-                  <option value="4" selected>4</option>
-                  <option value="6">6</option>
-                  <option value="10">10</option>
-                  <option value="15">15</option>
-                  <option value="25">25</option>
-                </select>
-              </div>
-              <div class="wf-row">
-                <label for="sel-food">อาหาร (กรัมต่อวัน)</label>
-                <input id="sel-food" type="number" class="wf-input" style="width:140px;text-align:right;" value="345" min="50" max="2500" oninput="validateSelect()" />
-              </div>
-              <div class="wf-row">
-                <span>กำหนดเวลาเริ่มต้น</span>
-                <div style="display:flex;gap:8px;align-items:center;">
-                  <input id="sel-h" type="number" class="wf-input" style="width:72px;text-align:center;" value="6" min="0" max="23" oninput="validateSelect()" />
-                  <span>:</span>
-                  <input id="sel-m" type="number" class="wf-input" style="width:72px;text-align:center;" value="0" min="0" max="59" oninput="validateSelect()" />
-                </div>
-              </div>
+        <div class="col-stack">
+          <div class="wf-card">
+            <div class="wf-row">
+              <label for="sel-breed">สายพันธุ์</label>
+              <select
+                id="sel-breed"
+                class="wf-select"
+                onchange="calcSelect()"
+              >
+                <option value="ตุ๊กตา">ตุ๊กตา</option>
+                <option value="เล็ก">เล็ก</option>
+                <option value="กลาง">กลาง</option>
+                <option value="ใหญ่">ใหญ่</option>
+              </select>
             </div>
 
-            <div id="sel-err" class="poka-box" style="display:none;background:#e5e5e5;"></div>
-            <button id="sel-save" class="wf-btn" onclick="saveSelect()">บันทึก</button>
-          </div>
+            <div class="wf-row">
+              <label for="sel-weight">น้ำหนัก (กิโลกรัม)</label>
+              <select
+                id="sel-weight"
+                class="wf-select mono-num"
+                onchange="calcSelect()"
+              >
+                <option value="2">2</option>
+                <option value="4" selected>4</option>
+                <option value="6">6</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="25">25</option>
+              </select>
+            </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <div class="poka-box">
-              <strong>Poka-Yoke:</strong> บังคับช่วงปริมาณอาหาร 50–2,500 กรัม และเวลาเริ่มต้น 00–23 น. / 00–59 นาที หากกรอกเกินช่วงที่กำหนด ปุ่มบันทึกจะถูกปิดใช้งานทันทีเพื่อป้องกันความผิดพลาด
+            <div class="wf-row">
+              <label for="sel-food">อาหาร (กรัมต่อวัน)</label>
+              <input
+                id="sel-food"
+                type="number"
+                class="wf-input mono-num"
+                style="width: 140px; text-align: right"
+                value="345"
+                min="50"
+                max="2500"
+                oninput="validateSelect()"
+              />
+            </div>
+
+            <div class="wf-row">
+              <span>กำหนดเวลาเริ่มต้น</span>
+              <div style="display: flex; gap: 8px; align-items: center">
+                <input
+                  id="sel-h"
+                  aria-label="ชั่วโมงเริ่มต้น"
+                  type="number"
+                  class="wf-input mono-num"
+                  style="width: 72px; text-align: center"
+                  value="6"
+                  min="0"
+                  max="23"
+                  oninput="validateSelect()"
+                />
+                <span>:</span>
+                <input
+                  id="sel-m"
+                  aria-label="นาทีเริ่มต้น"
+                  type="number"
+                  class="wf-input mono-num"
+                  style="width: 72px; text-align: center"
+                  value="0"
+                  min="0"
+                  max="59"
+                  oninput="validateSelect()"
+                />
+              </div>
             </div>
           </div>
+
+          <div
+            id="sel-err"
+            class="poka-box"
+            role="alert"
+            style="display: none; border-width: 2px; font-weight: 600"
+          ></div>
+
+          <button
+            id="sel-save"
+            type="button"
+            class="wf-btn"
+            onclick="saveSelect()"
+          >
+            บันทึก
+          </button>
         </div>
       </section>
 
-      <!-- ภาพ 6 (ก): หน้าหลัก -->
-      <section id="s-home" class="screen">
+      <!-- หน้า 3: หน้าหลัก -->
+      <section id="s-home" class="screen" aria-label="หน้าหลัก">
         <div class="screen-head">
-          <h1 class="screen-title">หน้าหลัก</h1>
+          <div class="screen-head-left">
+            <button
+              type="button"
+              class="back-btn"
+              onclick="go('select')"
+              aria-label="ย้อนกลับ"
+            >
+              &#8592;
+            </button>
+            <h1 class="screen-title">หน้าหลัก</h1>
+          </div>
+          <button type="button" class="topbar-action" onclick="openHistory()">
+            ประวัติการจ่ายอาหาร
+          </button>
         </div>
 
         <div class="phi-grid">
-          <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="col-stack">
             <div class="wf-card">
               <div class="wf-card-head">ข้อมูลสุนัข</div>
-              <div class="wf-row"><span>สายพันธุ์:</span><strong id="h-breed">ตุ๊กตา</strong></div>
-              <div class="wf-row"><span>น้ำหนัก:</span><strong id="h-weight">4 กิโลกรัม</strong></div>
-              <div class="wf-row"><span>ปริมาณอาหาร:</span><strong id="h-food">345 กรัมต่อวัน</strong></div>
+              <div class="wf-row">
+                <span>สายพันธุ์:</span><strong id="h-breed">ตุ๊กตา</strong>
+              </div>
+              <div class="wf-row">
+                <span>น้ำหนัก:</span
+                ><strong id="h-weight" class="mono-num">4 กิโลกรัม</strong>
+              </div>
+              <div class="wf-row">
+                <span>ปริมาณอาหาร:</span
+                ><strong id="h-food" class="mono-num">345 กรัมต่อวัน</strong>
+              </div>
             </div>
 
             <div id="h-actions" class="btn-pair-phi">
-              <button class="wf-btn" onclick="openEdit()">แก้ไขข้อมูล</button>
-              <button class="wf-btn outline" onclick="toggleDeleteConfirm(true)">ลบข้อมูล</button>
+              <button type="button" class="wf-btn" onclick="openEdit()">
+                แก้ไขข้อมูล
+              </button>
+              <button
+                type="button"
+                class="wf-btn outline"
+                onclick="toggleDeleteConfirm(true)"
+              >
+                ลบข้อมูล
+              </button>
             </div>
 
-            <div id="h-del-confirm" class="poka-box" style="display:none;">
-              <p style="font-weight:600;margin-bottom:10px;">Poka-Yoke: ยืนยันการลบข้อมูลสุนัขและกลับไปหน้าแรกหรือไม่?</p>
+            <div
+              id="h-del-confirm"
+              class="poka-box"
+              role="alertdialog"
+              style="display: none"
+            >
+              <p style="font-weight: 600; margin-bottom: 10px">
+                Poka-Yoke แบบที่ 3 (ยืนยัน 2 ขั้นตอน):
+                ยืนยันการลบข้อมูลสุนัขและกลับไปหน้าแรกหรือไม่?
+              </p>
               <div class="btn-pair-phi">
-                <button class="wf-btn outline" onclick="toggleDeleteConfirm(false)">ยกเลิก</button>
-                <button class="wf-btn" onclick="confirmDelete()">ยืนยันลบข้อมูล</button>
+                <button
+                  type="button"
+                  class="wf-btn outline"
+                  onclick="toggleDeleteConfirm(false)"
+                >
+                  ยกเลิก
+                </button>
+                <button
+                  type="button"
+                  class="wf-btn"
+                  onclick="confirmDelete()"
+                >
+                  ยืนยันลบข้อมูล
+                </button>
               </div>
             </div>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="col-stack">
             <div class="wf-card">
               <div class="wf-card-head">จ่ายอาหารอัตโนมัติ</div>
-              <div class="wf-row"><span>ครั้งที่ 1:</span><strong id="h-m1">06.00</strong></div>
-              <div class="wf-row"><span>ครั้งที่ 2:</span><strong id="h-m2">14.00</strong></div>
+              <div class="wf-row">
+                <span>ครั้งที่ 1:</span
+                ><strong id="h-m1" class="mono-num">06.00</strong>
+              </div>
+              <div class="wf-row">
+                <span>ครั้งที่ 2:</span
+                ><strong id="h-m2" class="mono-num">14.00</strong>
+              </div>
+            </div>
+
+            <div
+              class="wf-card"
+              style="
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+              "
+            >
+              <strong style="font-size: 16px; font-family: 'Prompt', sans-serif"
+                >เมนูใช้งาน</strong
+              >
+              <button type="button" class="wf-btn" onclick="go('dispense')">
+                จ่ายอาหาร
+              </button>
+              <button
+                type="button"
+                class="wf-btn outline"
+                onclick="go('check')"
+              >
+                ตรวจสอบอาหาร
+              </button>
+              <button
+                type="button"
+                class="wf-btn outline"
+                onclick="go('camera')"
+              >
+                กล้องตรวจสอบชามอาหาร
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ภาพ 6 (ข): แก้ไขข้อมูล -->
-      <section id="s-edit" class="screen">
+      <!-- หน้า 4: แก้ไขข้อมูล -->
+      <section id="s-edit" class="screen" aria-label="แก้ไขข้อมูล">
         <div class="screen-head">
           <div class="screen-head-left">
-            <button class="back-btn" onclick="tryBackEdit()" aria-label="ย้อนกลับ">&#8592;</button>
+            <button
+              type="button"
+              class="back-btn"
+              onclick="tryBackEdit()"
+              aria-label="ย้อนกลับ"
+            >
+              &#8592;
+            </button>
             <h1 class="screen-title">แก้ไขข้อมูล</h1>
           </div>
         </div>
 
         <div class="phi-grid">
-          <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="col-stack">
             <div class="wf-card">
               <div class="wf-row">
                 <label for="ed-breed">สายพันธุ์</label>
-                <select id="ed-breed" class="wf-select" onchange="dirtyEdit(true)">
+                <select
+                  id="ed-breed"
+                  class="wf-select"
+                  onchange="dirtyEdit(true)"
+                >
                   <option value="ตุ๊กตา">ตุ๊กตา</option>
                   <option value="เล็ก">เล็ก</option>
                   <option value="กลาง">กลาง</option>
                   <option value="ใหญ่">ใหญ่</option>
                 </select>
               </div>
+
               <div class="wf-row">
                 <label for="ed-weight">น้ำหนัก (กิโลกรัม)</label>
-                <select id="ed-weight" class="wf-select" onchange="dirtyEdit(true)">
+                <select
+                  id="ed-weight"
+                  class="wf-select mono-num"
+                  onchange="dirtyEdit(true)"
+                >
                   <option value="2">2</option>
                   <option value="4" selected>4</option>
                   <option value="6">6</option>
@@ -592,146 +767,471 @@
                   <option value="25">25</option>
                 </select>
               </div>
+
               <div class="wf-row">
                 <label for="ed-food">อาหาร (กรัม)</label>
-                <input id="ed-food" type="number" class="wf-input" style="width:140px;text-align:right;" value="345" min="50" max="2500" oninput="dirtyEdit(false)" />
+                <input
+                  id="ed-food"
+                  type="number"
+                  class="wf-input mono-num"
+                  style="width: 140px; text-align: right"
+                  value="345"
+                  min="50"
+                  max="2500"
+                  oninput="dirtyEdit(false)"
+                />
               </div>
             </div>
 
-            <div id="ed-unsaved" class="poka-box" style="display:none;">
-              <p style="font-weight:600;margin-bottom:10px;">Poka-Yoke: มีข้อมูลที่ยังไม่บันทึก ต้องการออกจากหน้านี้หรือไม่?</p>
+            <div
+              id="ed-err"
+              class="poka-box"
+              role="alert"
+              style="display: none; border-width: 2px; font-weight: 600"
+            ></div>
+
+            <div
+              id="ed-unsaved"
+              class="poka-box"
+              role="alertdialog"
+              style="display: none"
+            >
+              <p style="font-weight: 600; margin-bottom: 10px">
+                Poka-Yoke: มีข้อมูลที่ยังไม่บันทึก
+                ต้องการออกจากหน้านี้หรือไม่?
+              </p>
               <div class="btn-pair-phi">
-                <button class="wf-btn" onclick="document.getElementById('ed-unsaved').style.display='none'">แก้ไขต่อ</button>
-                <button class="wf-btn outline" onclick="discardEdit()">ละทิ้งการแก้ไข</button>
+                <button
+                  type="button"
+                  class="wf-btn"
+                  onclick="document.getElementById('ed-unsaved').style.display='none'"
+                >
+                  แก้ไขต่อ
+                </button>
+                <button
+                  type="button"
+                  class="wf-btn outline"
+                  onclick="discardEdit()"
+                >
+                  ละทิ้งการแก้ไข
+                </button>
               </div>
             </div>
 
-            <button id="ed-save" class="wf-btn" onclick="saveEdit()">บันทึก</button>
+            <button
+              id="ed-save"
+              type="button"
+              class="wf-btn"
+              onclick="saveEdit()"
+            >
+              บันทึก
+            </button>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="col-stack">
             <div class="poka-box">
-              <strong>Poka-Yoke:</strong> หากมีการแก้ไขข้อมูลแล้วกดปุ่มย้อนกลับโดยยังไม่บันทึก ระบบจะแจ้งเตือนให้ยืนยันก่อนออกจากหน้านี้
+              <strong>Poka-Yoke แบบที่ 4 (ป้องกันการออกโดยยังไม่บันทึก):</strong>
+              หากมีการแก้ไขข้อมูลแล้วกดปุ่มย้อนกลับโดยยังไม่บันทึก
+              ระบบจะแจ้งเตือนให้ยืนยันก่อนออกจากหน้านี้
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ภาพ 7 (ก): จ่ายอาหาร -->
-      <section id="s-dispense" class="screen">
+      <!-- หน้า 5: จ่ายอาหาร -->
+      <section id="s-dispense" class="screen" aria-label="จ่ายอาหาร">
         <div class="screen-head">
-          <h1 class="screen-title">จ่ายอาหาร</h1>
+          <div class="screen-head-left">
+            <button
+              type="button"
+              class="back-btn"
+              onclick="go('home')"
+              aria-label="ย้อนกลับ"
+            >
+              &#8592;
+            </button>
+            <h1 class="screen-title">จ่ายอาหาร</h1>
+          </div>
+          <button type="button" class="topbar-action" onclick="go('check')">
+            ตรวจสอบอาหาร
+          </button>
         </div>
 
-        <div class="phi-grid">
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <div class="wf-card">
-              <div class="wf-card-head">เลือกรูปแบบการจ่ายอาหาร</div>
-              <label class="wf-row" style="cursor:pointer;">
-                <span>กำหนดเอง</span>
-                <input type="radio" name="dmode" checked onchange="setMode('manual')" />
-              </label>
-              <label class="wf-row" style="cursor:pointer;">
-                <span>อัตโนมัติ</span>
-                <input type="radio" name="dmode" onchange="setMode('auto')" />
-              </label>
-            </div>
-
-            <div id="box-manual" class="wf-card" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:15px;">ปริมาณที่ต้องการจ่าย</span>
-                <strong id="d-val" style="font-size:18px;">172 กรัม</strong>
-              </div>
-              <input id="d-range" type="range" min="10" max="500" value="172" style="width:100%;accent-color:#171717;" oninput="updateDispense()" />
-              <div id="d-warn" class="poka-box" style="display:none;">
-                Poka-Yoke: ปริมาณนี้เกินอาหารแนะนำต่อวัน กรุณาตรวจสอบก่อนสั่งจ่าย
-              </div>
-              <button id="d-btn" class="wf-btn" onclick="dispenseNow()">สั่งจ่ายอาหาร</button>
-            </div>
-
-            <div id="box-auto" class="wf-card" style="padding:20px;display:none;flex-direction:column;gap:12px;">
-              <p style="font-weight:600;font-size:16px;">จ่ายอาหารตามเวลาอัตโนมัติ</p>
-              <p style="font-size:14px;color:#525252;">ระบบทำงานวันละ 2 ครั้ง เวลา 06.00 น. และ 14.00 น. ตามที่ตั้งค่าไว้</p>
-              <button class="wf-btn" onclick="toast('เปิดใช้งานโหมดอัตโนมัติแล้ว')">ยืนยันโหมดอัตโนมัติ</button>
-            </div>
+        <div class="col-stack">
+          <div class="wf-card">
+            <div class="wf-card-head">เลือกรูปแบบการจ่ายอาหาร</div>
+            <label class="wf-row" style="cursor: pointer">
+              <span>กำหนดเอง</span>
+              <input
+                id="radio-manual"
+                type="radio"
+                name="dmode"
+                checked
+                onchange="setMode('manual')"
+              />
+            </label>
+            <label class="wf-row" style="cursor: pointer">
+              <span>อัตโนมัติ</span>
+              <input
+                id="radio-auto"
+                type="radio"
+                name="dmode"
+                onchange="setMode('auto')"
+              />
+            </label>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <div class="poka-box">
-              <strong>Poka-Yoke:</strong> ระบบจะป้องกันการสั่งจ่ายเกินปริมาณอาหารที่เหลืออยู่ในถัง และแจ้งเตือนเมื่อปริมาณต่อครั้งสูงกว่าที่กำหนดต่อวัน
+          <div
+            id="box-manual"
+            class="wf-card"
+            style="
+              padding: 20px;
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <label for="d-range" style="font-size: 15px"
+                >ปริมาณที่ต้องการจ่าย</label
+              >
+              <strong id="d-val" class="mono-num" style="font-size: 18px"
+                >172 กรัม</strong
+              >
             </div>
+
+            <input
+              id="d-range"
+              type="range"
+              min="10"
+              max="500"
+              value="172"
+              oninput="updateDispense()"
+            />
+
+            <div class="slider-scale mono-num">
+              <span>10 กรัม</span>
+              <span id="d-remain-hint">คงเหลือในถัง 6,241 กรัม</span>
+              <span>500 กรัม</span>
+            </div>
+
+            <div id="d-warn" class="poka-box" style="display: none">
+              Poka-Yoke: ปริมาณนี้เกินอาหารแนะนำต่อวัน
+              กรุณาตรวจสอบก่อนสั่งจ่าย
+            </div>
+
+            <div
+              id="d-lock-warn"
+              class="poka-box"
+              role="alert"
+              style="display: none; border-width: 2px; font-weight: 600"
+            ></div>
+
+            <button
+              id="d-btn"
+              type="button"
+              class="wf-btn"
+              onclick="dispenseNow()"
+            >
+              สั่งจ่ายอาหาร
+            </button>
+          </div>
+
+          <div
+            id="box-auto"
+            class="wf-card"
+            style="
+              padding: 20px;
+              display: none;
+              flex-direction: column;
+              gap: 12px;
+            "
+          >
+            <p
+              style="
+                font-weight: 600;
+                font-size: 16px;
+                font-family: 'Prompt', sans-serif;
+              "
+            >
+              จ่ายอาหารตามเวลาอัตโนมัติ
+            </p>
+            <p id="d-auto-desc" style="font-size: 14px">
+              ระบบทำงานวันละ 2 ครั้ง เวลา 06.00 น. และ 14.00 น. ตามที่ตั้งค่าไว้
+            </p>
+            <button
+              type="button"
+              class="wf-btn"
+              onclick="toast('เปิดใช้งานโหมดอัตโนมัติแล้ว')"
+            >
+              ยืนยันโหมดอัตโนมัติ
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- ภาพ 7 (ข): ตรวจสอบอาหาร -->
-      <section id="s-check" class="screen">
+      <!-- หน้า 6: ตรวจสอบอาหาร -->
+      <section id="s-check" class="screen" aria-label="ตรวจสอบอาหาร">
         <div class="screen-head">
-          <h1 class="screen-title">ตรวจสอบอาหาร</h1>
-          <button class="topbar-action" onclick="openHistory()">ดูประวัติ</button>
+          <div class="screen-head-left">
+            <button
+              type="button"
+              class="back-btn"
+              onclick="go('home')"
+              aria-label="ย้อนกลับ"
+            >
+              &#8592;
+            </button>
+            <h1 class="screen-title">ตรวจสอบอาหาร</h1>
+          </div>
+          <button type="button" class="topbar-action" onclick="openHistory()">
+            ดูประวัติ
+          </button>
         </div>
 
         <div class="phi-grid">
           <div class="hopper-panel">
-            <strong style="font-size:15px;">แบบจำลองถังและหลอดจ่ายอาหาร (สัดส่วน 1.618)</strong>
+            <strong style="font-size: 15px; font-family: 'Prompt', sans-serif"
+              >แบบจำลองถังและหลอดจ่ายอาหาร (สัดส่วน 1.618)</strong
+            >
+
             <div class="hopper-tank">
-              <div id="c-pct" style="font-size:14px;font-weight:600;margin-bottom:8px;text-align:center;">78%</div>
+              <div
+                id="c-pct"
+                class="mono-num"
+                style="
+                  font-size: 14px;
+                  font-weight: 600;
+                  margin-bottom: 8px;
+                  text-align: center;
+                "
+              >
+                78%
+              </div>
               <div class="hopper-track">
-                <div id="c-bar" class="hopper-fill" style="height:78%;"></div>
+                <div id="c-bar" class="hopper-fill" style="height: 78%"></div>
               </div>
             </div>
 
             <div class="chute-tube">
-              <div style="font-size:12px;font-weight:600;margin-bottom:6px;text-align:center;">100%</div>
+              <div
+                id="c-chute-pct"
+                class="mono-num"
+                style="
+                  font-size: 12px;
+                  font-weight: 600;
+                  margin-bottom: 6px;
+                  text-align: center;
+                "
+              >
+                100%
+              </div>
               <div class="hopper-track">
-                <div class="hopper-fill" style="height:100%;"></div>
+                <div
+                  id="c-chute-bar"
+                  class="hopper-fill"
+                  style="height: 100%"
+                ></div>
               </div>
             </div>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="col-stack">
             <div class="wf-card">
               <div class="wf-card-head">ปริมาณอาหารในระบบ</div>
-              <div class="wf-row"><span>ถังอาหารคงเหลือ</span><strong id="c-rem">6241 กรัม</strong></div>
-              <div class="wf-row"><span>ปริมาณอาหารคงเหลือ</span><strong id="c-used">1759 กรัม</strong></div>
-              <div class="wf-row"><span>ความจุถังทั้งหมด</span><strong>8000 กรัม</strong></div>
+              <div class="wf-row">
+                <span>ถังอาหารคงเหลือ</span
+                ><strong id="c-rem" class="mono-num">6241 กรัม</strong>
+              </div>
+              <div class="wf-row">
+                <span>ปริมาณอาหารที่จ่ายแล้ว</span
+                ><strong id="c-used" class="mono-num">1759 กรัม</strong>
+              </div>
+              <div class="wf-row">
+                <span>ความจุถังทั้งหมด</span
+                ><strong class="mono-num">8000 กรัม</strong>
+              </div>
             </div>
 
-            <button class="wf-btn outline" onclick="refillHopper()">เติมอาหารเต็มถัง (8,000 กรัม)</button>
+            <button
+              type="button"
+              class="wf-btn outline"
+              onclick="refillHopper()"
+            >
+              เติมอาหารเต็มถัง (8,000 กรัม)
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- กล้อง -->
-      <section id="s-camera" class="screen">
+      <!-- หน้า 7: กล้องตรวจสอบชามอาหาร -->
+      <section id="s-camera" class="screen" aria-label="กล้องตรวจสอบชามอาหาร">
         <div class="screen-head">
-          <h1 class="screen-title">กล้องตรวจสอบชามอาหาร</h1>
+          <div class="screen-head-left">
+            <button
+              type="button"
+              class="back-btn"
+              onclick="go('home')"
+              aria-label="ย้อนกลับ"
+            >
+              &#8592;
+            </button>
+            <h1 class="screen-title">กล้องตรวจสอบชามอาหาร</h1>
+          </div>
         </div>
 
         <div class="phi-grid">
-          <div class="camera-surface" style="min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
-            <strong style="font-size:16px;color:#171717;">พื้นที่แสดงภาพกล้องสด</strong>
+          <div class="camera-surface">
+            <svg
+              viewBox="0 0 360 190"
+              style="width: 100%; max-width: 360px; height: auto"
+              role="img"
+              aria-label="ภาพจำลองโครงร่างชามอาหารและจุดปล่อยอาหารที่ 1"
+            >
+              <path
+                d="M12 30 L12 12 L30 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M330 12 L348 12 L348 30"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M12 160 L12 178 L30 178"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M330 178 L348 178 L348 160"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <rect
+                x="156"
+                y="18"
+                width="48"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <line
+                x1="168"
+                y1="44"
+                x2="168"
+                y2="56"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-dasharray="3 3"
+              />
+              <line
+                x1="180"
+                y1="44"
+                x2="180"
+                y2="62"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-dasharray="3 3"
+              />
+              <line
+                x1="192"
+                y1="44"
+                x2="192"
+                y2="56"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-dasharray="3 3"
+              />
+              <path
+                id="cam-mound"
+                d="M 150 118 Q 180 92 210 118 Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <ellipse
+                cx="180"
+                cy="118"
+                rx="86"
+                ry="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M 94 118 L 112 162 Q 180 176 248 162 L 266 118"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+            <strong style="font-size: 16px"
+              >พื้นที่แสดงภาพกล้องสด</strong
+            >
             <span>จุดปล่อยอาหารที่ 1</span>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="col-stack">
             <div class="wf-card">
               <div class="wf-card-head">การควบคุมกล้อง</div>
-              <div class="wf-row"><span>สถานะจุดปล่อย</span><strong>จุดที่ 1</strong></div>
-              <div class="wf-row"><span>ภาพที่บันทึก</span><strong id="cam-count">0 ภาพ</strong></div>
+              <div class="wf-row">
+                <span>สถานะจุดปล่อย</span><strong>จุดที่ 1</strong>
+              </div>
+              <div class="wf-row">
+                <span>ภาพที่บันทึก</span
+                ><strong id="cam-count" class="mono-num">0 ภาพ</strong>
+              </div>
             </div>
-            <button class="wf-btn" onclick="captureCamera()">ถ่ายภาพตรวจสอบ</button>
+
+            <button type="button" class="wf-btn" onclick="captureCamera()">
+              ถ่ายภาพตรวจสอบ
+            </button>
+
+            <div id="cam-snaps-card" class="wf-card" style="display: none">
+              <div class="wf-card-head">รายการภาพที่บันทึก</div>
+              <div id="cam-snaps-list"></div>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- History Modal -->
-    <div id="hist-modal" class="modal-backdrop">
+    <!-- หน้าต่างประวัติการจ่ายอาหาร -->
+    <div
+      id="hist-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hist-modal-title"
+      onclick="if (event.target === this) closeHistory();"
+    >
       <div class="modal-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1.5px solid #171717;">
-          <strong style="font-size:16px;">ประวัติการจ่ายอาหาร</strong>
-          <button onclick="document.getElementById('hist-modal').classList.remove('open')" style="width:36px;height:36px;border:1.5px solid #171717;background:#fff;cursor:pointer;font-size:18px;">&times;</button>
+        <div class="modal-header">
+          <strong
+            id="hist-modal-title"
+            style="font-size: 16px; font-family: 'Prompt', sans-serif"
+            >ประวัติการจ่ายอาหาร</strong
+          >
+          <button
+            type="button"
+            class="modal-close"
+            aria-label="ปิดหน้าต่างประวัติ"
+            onclick="closeHistory()"
+          >
+            &times;
+          </button>
         </div>
         <div id="hist-list"></div>
       </div>
@@ -739,32 +1239,63 @@
 
     <script>
       const CAP = 8000;
-      const app = {
+      const STORAGE_KEY = 'dog_feeder_html_state_v1';
+
+      const defaultApp = () => ({
         breed: 'ตุ๊กตา',
         weight: 4,
         food: 345,
+        startHour: 6,
+        startMinute: 0,
         m1: '06.00',
         m2: '14.00',
         remain: 6241,
+        dispenseMode: 'manual',
         dirty: false,
         camCount: 0,
+        snapshots: [],
         logs: [
           { time: 'วันนี้ 14:00 น.', mode: 'อัตโนมัติ', grams: 173 },
-          { time: 'วันนี้ 06:00 น.', mode: 'อัตโนมัติ', grams: 172 }
-        ]
-      };
+          { time: 'วันนี้ 06:00 น.', mode: 'อัตโนมัติ', grams: 172 },
+        ],
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultApp();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultApp(), parsed);
+        } catch {
+          return defaultApp();
+        }
+      }
+
+      let app = loadState();
+      let toastTimer = null;
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(app));
+        } catch {
+          // ignore storage error
+        }
+      }
 
       function go(id) {
-        document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-        document.getElementById('s-' + id).classList.add('active');
-        document.querySelectorAll('.nav-tab').forEach(btn => {
-          const t = btn.getAttribute('data-tab');
-          btn.classList.toggle('active', t === id || (id === 'edit' && t === 'home'));
-        });
+        document
+          .querySelectorAll('.screen')
+          .forEach((el) => el.classList.remove('active'));
+        const target = document.getElementById('s-' + id);
+        if (target) target.classList.add('active');
+        if (id === 'dispense') updateDispense();
+        if (id === 'check') syncHopper();
+        if (id === 'camera') syncCamera();
+        window.scrollTo(0, 0);
       }
 
       function est(b, w) {
-        const m = { 'ตุ๊กตา': 86.25, 'เล็ก': 65, 'กลาง': 45, 'ใหญ่': 32 };
+        const m = { ตุ๊กตา: 86.25, เล็ก: 65, กลาง: 45, ใหญ่: 32 };
         return Math.round(w * (m[b] || 50));
       }
 
@@ -777,14 +1308,29 @@
       }
 
       function validateSelect() {
-        const f = Number(document.getElementById('sel-food').value);
-        const h = Number(document.getElementById('sel-h').value);
-        const m = Number(document.getElementById('sel-m').value);
+        const fRaw = document.getElementById('sel-food').value.trim();
+        const hRaw = document.getElementById('sel-h').value.trim();
+        const mRaw = document.getElementById('sel-m').value.trim();
+        const f = fRaw === '' ? NaN : Number(fRaw);
+        const h = hRaw === '' ? NaN : Number(hRaw);
+        const m = mRaw === '' ? NaN : Number(mRaw);
         const err = document.getElementById('sel-err');
         const btn = document.getElementById('sel-save');
         let msg = '';
-        if (isNaN(f) || f < 50 || f > 2500) msg = 'Poka-Yoke: ปริมาณอาหารต้องอยู่ระหว่าง 50–2,500 กรัม';
-        else if (isNaN(h) || h < 0 || h > 23 || isNaN(m) || m < 0 || m > 59) msg = 'Poka-Yoke: เวลาต้องเป็น 00–23 น. และ 00–59 นาที';
+        if (Number.isNaN(f) || f < 50 || f > 2500) {
+          msg = 'Poka-Yoke: ปริมาณอาหารต้องอยู่ระหว่าง 50–2,500 กรัม';
+        } else if (
+          Number.isNaN(h) ||
+          !Number.isInteger(h) ||
+          h < 0 ||
+          h > 23 ||
+          Number.isNaN(m) ||
+          !Number.isInteger(m) ||
+          m < 0 ||
+          m > 59
+        ) {
+          msg = 'Poka-Yoke: เวลาต้องเป็น 00–23 น. และ 00–59 นาที';
+        }
         err.textContent = msg;
         err.style.display = msg ? 'block' : 'none';
         btn.disabled = Boolean(msg);
@@ -795,32 +1341,66 @@
         if (!validateSelect()) return;
         app.breed = document.getElementById('sel-breed').value;
         app.weight = Number(document.getElementById('sel-weight').value);
-        app.food = Number(document.getElementById('sel-food').value);
+        app.food = Math.round(Number(document.getElementById('sel-food').value));
         const h = Number(document.getElementById('sel-h').value);
         const m = Number(document.getElementById('sel-m').value);
-        const p = n => String(n).padStart(2, '0');
+        const p = (n) => String(n).padStart(2, '0');
+        app.startHour = h;
+        app.startMinute = m;
         app.m1 = p(h) + '.' + p(m);
         app.m2 = p((h + 8) % 24) + '.' + p(m);
+        persistState();
         syncHome();
         go('home');
         toast('บันทึกข้อมูลเรียบร้อย');
       }
 
+      function syncSelectInputs() {
+        document.getElementById('sel-breed').value = app.breed;
+        document.getElementById('sel-weight').value = String(app.weight);
+        document.getElementById('sel-food').value = String(app.food);
+        document.getElementById('sel-h').value = String(app.startHour);
+        document.getElementById('sel-m').value = String(app.startMinute);
+        validateSelect();
+      }
+
       function syncHome() {
         document.getElementById('h-breed').textContent = app.breed;
-        document.getElementById('h-weight').textContent = app.weight + ' กิโลกรัม';
-        document.getElementById('h-food').textContent = app.food + ' กรัมต่อวัน';
+        document.getElementById('h-weight').textContent =
+          app.weight + ' กิโลกรัม';
+        document.getElementById('h-food').textContent =
+          app.food + ' กรัมต่อวัน';
         document.getElementById('h-m1').textContent = app.m1;
         document.getElementById('h-m2').textContent = app.m2;
+        document.getElementById('d-auto-desc').textContent =
+          'ระบบทำงานวันละ 2 ครั้ง เวลา ' +
+          app.m1 +
+          ' น. และ ' +
+          app.m2 +
+          ' น. ตามที่ตั้งค่าไว้';
       }
 
       function toggleDeleteConfirm(show) {
-        document.getElementById('h-del-confirm').style.display = show ? 'block' : 'none';
-        document.getElementById('h-actions').style.display = show ? 'none' : 'grid';
+        document.getElementById('h-del-confirm').style.display = show
+          ? 'block'
+          : 'none';
+        document.getElementById('h-actions').style.display = show
+          ? 'none'
+          : 'grid';
       }
 
       function confirmDelete() {
         toggleDeleteConfirm(false);
+        app = defaultApp();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+        syncSelectInputs();
+        syncHome();
+        syncHopper();
+        syncCamera();
         go('welcome');
         toast('ลบข้อมูลเรียบร้อย');
       }
@@ -828,9 +1408,11 @@
       function openEdit() {
         document.getElementById('ed-breed').value = app.breed;
         document.getElementById('ed-weight').value = String(app.weight);
-        document.getElementById('ed-food').value = app.food;
+        document.getElementById('ed-food').value = String(app.food);
         app.dirty = false;
         document.getElementById('ed-unsaved').style.display = 'none';
+        document.getElementById('ed-err').style.display = 'none';
+        document.getElementById('ed-save').disabled = false;
         go('edit');
       }
 
@@ -842,13 +1424,23 @@
             Number(document.getElementById('ed-weight').value)
           );
         }
-        const f = Number(document.getElementById('ed-food').value);
-        document.getElementById('ed-save').disabled = isNaN(f) || f < 50 || f > 2500;
+        const raw = document.getElementById('ed-food').value.trim();
+        const f = raw === '' ? NaN : Number(raw);
+        const invalid = Number.isNaN(f) || f < 50 || f > 2500;
+        const err = document.getElementById('ed-err');
+        err.textContent = invalid
+          ? 'Poka-Yoke: ปริมาณอาหารต้องอยู่ระหว่าง 50–2,500 กรัม'
+          : '';
+        err.style.display = invalid ? 'block' : 'none';
+        document.getElementById('ed-save').disabled = invalid;
       }
 
       function tryBackEdit() {
-        if (app.dirty) document.getElementById('ed-unsaved').style.display = 'block';
-        else go('home');
+        if (app.dirty) {
+          document.getElementById('ed-unsaved').style.display = 'block';
+        } else {
+          go('home');
+        }
       }
 
       function discardEdit() {
@@ -858,75 +1450,200 @@
       }
 
       function saveEdit() {
+        const raw = document.getElementById('ed-food').value.trim();
+        const f = raw === '' ? NaN : Number(raw);
+        if (Number.isNaN(f) || f < 50 || f > 2500) return;
         app.breed = document.getElementById('ed-breed').value;
         app.weight = Number(document.getElementById('ed-weight').value);
-        app.food = Number(document.getElementById('ed-food').value);
+        app.food = Math.round(f);
         app.dirty = false;
+        persistState();
         syncHome();
+        syncSelectInputs();
         go('home');
         toast('อัปเดตข้อมูลแล้ว');
       }
 
       function setMode(m) {
-        document.getElementById('box-manual').style.display = m === 'manual' ? 'flex' : 'none';
-        document.getElementById('box-auto').style.display = m === 'auto' ? 'flex' : 'none';
+        app.dispenseMode = m;
+        persistState();
+        document.getElementById('box-manual').style.display =
+          m === 'manual' ? 'flex' : 'none';
+        document.getElementById('box-auto').style.display =
+          m === 'auto' ? 'flex' : 'none';
+        document.getElementById('radio-manual').checked = m === 'manual';
+        document.getElementById('radio-auto').checked = m === 'auto';
       }
 
       function updateDispense() {
         const v = Number(document.getElementById('d-range').value);
         document.getElementById('d-val').textContent = v + ' กรัม';
-        document.getElementById('d-warn').style.display = v > app.food ? 'block' : 'none';
-        document.getElementById('d-btn').disabled = v > app.remain || v <= 0;
+        document.getElementById('d-remain-hint').textContent =
+          'คงเหลือในถัง ' + app.remain.toLocaleString('th-TH') + ' กรัม';
+
+        const warnEl = document.getElementById('d-warn');
+        warnEl.textContent =
+          'Poka-Yoke: ปริมาณนี้เกินอาหารแนะนำต่อวัน (' +
+          app.food +
+          ' กรัม) กรุณาตรวจสอบก่อนสั่งจ่าย';
+        warnEl.style.display = v > app.food ? 'block' : 'none';
+
+        const exceedsRemain = v > app.remain || v <= 0;
+        const lockEl = document.getElementById('d-lock-warn');
+        lockEl.textContent = exceedsRemain
+          ? 'Poka-Yoke: ปริมาณที่เลือก (' +
+            v +
+            ' กรัม) เกินอาหารคงเหลือในถัง (' +
+            app.remain +
+            ' กรัม) ระบบปิดปุ่มสั่งจ่ายแล้ว'
+          : '';
+        lockEl.style.display = exceedsRemain ? 'block' : 'none';
+        document.getElementById('d-btn').disabled = exceedsRemain;
       }
 
       function syncHopper() {
-        const pct = Math.round((app.remain / CAP) * 100);
+        const pct = Math.max(
+          0,
+          Math.min(100, Math.round((app.remain / CAP) * 100))
+        );
+        const chutePct = app.remain > 0 ? 100 : 0;
         document.getElementById('c-rem').textContent = app.remain + ' กรัม';
-        document.getElementById('c-used').textContent = (CAP - app.remain) + ' กรัม';
+        document.getElementById('c-used').textContent =
+          Math.max(0, CAP - app.remain) + ' กรัม';
         document.getElementById('c-pct').textContent = pct + '%';
         document.getElementById('c-bar').style.height = pct + '%';
+        document.getElementById('c-chute-pct').textContent = chutePct + '%';
+        document.getElementById('c-chute-bar').style.height = chutePct + '%';
       }
 
       function dispenseNow() {
         const v = Number(document.getElementById('d-range').value);
-        if (v > app.remain) return;
+        if (v > app.remain || v <= 0) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
         app.remain -= v;
+        app.logs.unshift({
+          time: 'เมื่อสักครู่ (' + hh + ':' + mm + ' น.)',
+          mode: 'กำหนดเอง',
+          grams: v,
+        });
+        persistState();
         syncHopper();
-        app.logs.unshift({ time: 'เมื่อสักครู่', mode: 'กำหนดเอง', grams: v });
         updateDispense();
+        syncCamera();
         toast('จ่ายอาหาร ' + v + ' กรัม แล้ว');
       }
 
       function refillHopper() {
         app.remain = CAP;
+        persistState();
         syncHopper();
         updateDispense();
         toast('เติมอาหารเต็มถัง 8,000 กรัม แล้ว');
       }
 
+      function syncCamera() {
+        document.getElementById('cam-count').textContent =
+          app.camCount + ' ภาพ';
+        const lastGrams = app.logs[0] ? app.logs[0].grams : 172;
+        const moundScale = Math.min(1, Math.max(0.3, lastGrams / 300));
+        const x1 = (180 - 52 * moundScale).toFixed(1);
+        const x2 = (180 + 52 * moundScale).toFixed(1);
+        const cy = (118 - 44 * moundScale).toFixed(1);
+        document
+          .getElementById('cam-mound')
+          .setAttribute('d', 'M ' + x1 + ' 118 Q 180 ' + cy + ' ' + x2 + ' 118 Z');
+
+        const card = document.getElementById('cam-snaps-card');
+        const list = document.getElementById('cam-snaps-list');
+        if (app.snapshots.length === 0) {
+          card.style.display = 'none';
+          list.innerHTML = '';
+        } else {
+          card.style.display = 'block';
+          list.innerHTML = app.snapshots
+            .slice(0, 4)
+            .map(
+              (s, idx) =>
+                '<div class="wf-row" style="font-size:14px;">' +
+                '<span>ภาพตรวจสอบ #' +
+                (app.snapshots.length - idx) +
+                '</span>' +
+                '<span class="mono-num">' +
+                s.capturedAt +
+                '</span></div>'
+            )
+            .join('');
+        }
+      }
+
       function captureCamera() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
         app.camCount += 1;
-        document.getElementById('cam-count').textContent = app.camCount + ' ภาพ';
+        app.snapshots.unshift({
+          capturedAt: hh + ':' + mm + ':' + ss + ' น.',
+        });
+        persistState();
+        syncCamera();
         toast('บันทึกภาพชามอาหารเรียบร้อย');
       }
 
       function openHistory() {
-        document.getElementById('hist-list').innerHTML = app.logs.map(l =>
-          '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #d4d4d4;font-size:14px;">' +
-          '<div><strong>' + l.mode + '</strong><div style="font-size:12px;color:#525252;">' + l.time + '</div></div>' +
-          '<strong>' + l.grams + ' กรัม</strong></div>'
-        ).join('');
+        const list = document.getElementById('hist-list');
+        if (app.logs.length === 0) {
+          list.innerHTML =
+            '<p style="padding:16px 0;font-size:14px;">ยังไม่มีประวัติการจ่ายอาหาร</p>';
+        } else {
+          list.innerHTML = app.logs
+            .map(
+              (l) =>
+                '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid;font-size:14px;">' +
+                '<div><strong>' +
+                l.mode +
+                '</strong><div style="font-size:12px;">' +
+                l.time +
+                '</div></div>' +
+                '<strong class="mono-num">' +
+                l.grams +
+                ' กรัม</strong></div>'
+            )
+            .join('');
+        }
+        document.body.classList.add('modal-open');
         document.getElementById('hist-modal').classList.add('open');
       }
+
+      function closeHistory() {
+        document.body.classList.remove('modal-open');
+        document.getElementById('hist-modal').classList.remove('open');
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeHistory();
+      });
 
       function toast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
         t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2200);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.classList.remove('show');
+          toastTimer = null;
+        }, 2200);
       }
+
+      // Initialize UI from persisted state
+      syncSelectInputs();
+      syncHome();
+      setMode(app.dispenseMode || 'manual');
+      updateDispense();
+      syncHopper();
+      syncCamera();
     </script>
   </body>
 </html>
-
-
